@@ -1,0 +1,42 @@
+class Solution {
+public:
+    int maxAreaOfIsland(vector<vector<int>>& grid) {
+        int M = grid.size();
+        int N = grid[0].size();
+
+        vector<pair<int,int>> direct = {
+            {1, 0}, {-1, 0}, {0, 1}, {0, -1}
+        };
+
+        auto dfs = [&](this auto&& self, int r, int c) -> int {
+            if (
+                r < 0 || r >= M ||
+                c < 0 || c >= N ||
+                grid[r][c] == 0
+            ) {
+                return 0;
+            }
+
+            grid[r][c] = 0;
+
+            int acc = 0;
+            for (const auto& [dr, dc] : direct) {
+                int nr = r + dr;
+                int nc = c + dc;
+
+                acc += self(nr, nc);
+            }
+
+            return 1 + acc;
+        };
+
+        int res = 0;
+        for (int r = 0; r < M; ++r) {
+            for (int c = 0; c < N; ++c) {
+                res = max(res, dfs(r, c));
+            }
+        }
+
+        return res;
+    }
+};
